@@ -10,5 +10,6 @@ protocol Parent {
 
 @Faked(inherit: ["EmptyParent"])
 protocol Child: Parent {
-  var y: Int { get }
+  @FakeDefault(2) var y: Int { get }
+  @FakeDefault(exp: "x") func f(x: Int) -> Int
 }
